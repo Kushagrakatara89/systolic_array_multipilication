@@ -1,0 +1,1834 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.30+48 (git sha1 14d50a176d5, gcc 8.3.1 -fPIC -Os)
+
+[TCL: yosys -import] Command name collision: found pre-existing command `cd' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `eval' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `exec' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `read' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `trace' -> skip.
+
+1. Executing Verilog-2005 frontend: /openlane/designs/systolic_array/src/pe.v
+Parsing SystemVerilog input from `/openlane/designs/systolic_array/src/pe.v' to AST representation.
+Generating RTLIL representation for module `\pe'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /openlane/designs/systolic_array/src/systolic_array.v
+Parsing SystemVerilog input from `/openlane/designs/systolic_array/src/systolic_array.v' to AST representation.
+Generating RTLIL representation for module `\systolic_array'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /openlane/designs/systolic_array/src/systolic_top.v
+Parsing SystemVerilog input from `/openlane/designs/systolic_array/src/systolic_top.v' to AST representation.
+Generating RTLIL representation for module `\systolic_top'.
+Successfully finished Verilog frontend.
+
+4. Generating Graphviz representation of design.
+Writing dot description to `/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/hierarchy.dot'.
+Dumping module systolic_top to page 1.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \systolic_top
+Used module:     \systolic_array
+Used module:         \pe
+
+5.2. Analyzing design hierarchy..
+Top module:  \systolic_top
+Used module:     \systolic_array
+Used module:         \pe
+Removed 0 unused modules.
+
+6. Executing TRIBUF pass.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \systolic_top
+Used module:     \systolic_array
+Used module:         \pe
+
+7.2. Analyzing design hierarchy..
+Top module:  \systolic_top
+Used module:     \systolic_array
+Used module:         \pe
+Removed 0 unused modules.
+
+8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 8 switch rules as full_case in process $proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93 in module systolic_top.
+Marked 3 switch rules as full_case in process $proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90 in module systolic_top.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84 in module systolic_array.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/systolic_array/src/pe.v:32$1 in module pe.
+Removed a total of 0 dead cases.
+
+10. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 64 assignments to connections.
+
+11. Executing PROC_INIT pass (extract init attributes).
+
+12. Executing PROC_ARST pass (detect async resets in processes).
+
+13. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~17 debug messages>
+
+14. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+     1/8: $1\b3[7:0]
+     2/8: $1\b2[7:0]
+     3/8: $1\b1[7:0]
+     4/8: $1\b0[7:0]
+     5/8: $1\a3[7:0]
+     6/8: $1\a2[7:0]
+     7/8: $1\a1[7:0]
+     8/8: $1\a0[7:0]
+Creating decoders for process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90'.
+     1/2: $0\running[0:0]
+     2/2: $0\step[3:0]
+Creating decoders for process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+Creating decoders for process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84'.
+     1/2: $0\cycle_count[3:0]
+     2/2: $0\valid_out[0:0]
+Creating decoders for process `\pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+     1/3: $0\acc[23:0]
+     2/3: $0\b_out[7:0]
+     3/3: $0\a_out[7:0]
+
+15. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\systolic_top.\a0' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\a1' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\a2' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\a3' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\b0' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\b1' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\b2' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_top.\b3' from process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+No latch inferred for signal `\systolic_array.\a_wire[0]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[1]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[2]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[3]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[4]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[5]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[6]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[7]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[8]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[9]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[10]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[11]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[12]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[13]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[14]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[15]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[16]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[17]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[18]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\a_wire[19]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[0]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[1]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[2]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[3]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[4]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[5]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[6]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[7]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[8]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[9]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[10]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[11]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[12]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[13]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[14]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[15]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[16]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[17]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[18]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\b_wire[19]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[0]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[1]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[2]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[3]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[4]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[5]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[6]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[7]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[8]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[9]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[10]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[11]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[12]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[13]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[14]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+No latch inferred for signal `\systolic_array.\pe_acc[15]' from process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+
+16. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\systolic_top.\step' using process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90'.
+  created $dff cell `$procdff$223' with positive edge clock.
+Creating register for signal `\systolic_top.\running' using process `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90'.
+  created $dff cell `$procdff$224' with positive edge clock.
+Creating register for signal `\systolic_array.\valid_out' using process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84'.
+  created $dff cell `$procdff$225' with positive edge clock.
+Creating register for signal `\systolic_array.\cycle_count' using process `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84'.
+  created $dff cell `$procdff$226' with positive edge clock.
+Creating register for signal `\pe.\a_out' using process `\pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+  created $dff cell `$procdff$227' with positive edge clock.
+Creating register for signal `\pe.\b_out' using process `\pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+  created $dff cell `$procdff$228' with positive edge clock.
+Creating register for signal `\pe.\acc' using process `\pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+  created $dff cell `$procdff$229' with positive edge clock.
+
+17. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+18. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 8 empty switches in `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+Removing empty process `systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:123$93'.
+Found and cleaned up 4 empty switches in `\systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90'.
+Removing empty process `systolic_top.$proc$/openlane/designs/systolic_array/src/systolic_top.v:98$90'.
+Removing empty process `systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:0$89'.
+Found and cleaned up 3 empty switches in `\systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84'.
+Removing empty process `systolic_array.$proc$/openlane/designs/systolic_array/src/systolic_array.v:153$84'.
+Found and cleaned up 2 empty switches in `\pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+Removing empty process `pe.$proc$/openlane/designs/systolic_array/src/pe.v:32$1'.
+Cleaned up 17 empty switches.
+
+19. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_top...
+Checking module systolic_array...
+Checking module pe...
+Found and reported 0 problems.
+
+20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+<suppressed ~2 debug messages>
+Optimizing module systolic_array.
+Optimizing module pe.
+
+21. Executing FLATTEN pass (flatten design).
+Deleting now unused module systolic_array.
+Deleting now unused module pe.
+<suppressed ~17 debug messages>
+
+22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 24 unused cells and 353 unused wires.
+<suppressed ~41 debug messages>
+
+24. Executing OPT pass (performing simple optimizations).
+
+24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+24.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$177: \running -> 1'0
+      Replacing known input bits on port A of cell $procmux$175: \running -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+24.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+24.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+24.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+24.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+24.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+24.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+24.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+24.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+24.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+24.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+24.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+24.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+24.16. Finished OPT passes. (There is nothing left to do.)
+
+25. Executing FSM pass (extract and optimize FSM).
+
+25.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+25.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+25.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+25.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+25.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+25.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+25.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+26. Executing OPT pass (performing simple optimizations).
+
+26.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+26.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+26.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+26.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+26.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+26.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$224 ($dff) from module systolic_top (D = $procmux$180_Y, Q = \running, rval = 1'0).
+Adding SRST signal on $procdff$223 ($dff) from module systolic_top (D = $procmux$188_Y, Q = \step, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$231 ($sdff) from module systolic_top (D = $procmux$186_Y, Q = \step).
+Adding SRST signal on $flatten\sa.\pe_33.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_33.$procmux$208_Y, Q = \sa.pe_33.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$235 ($sdff) from module systolic_top (D = $flatten\sa.\pe_33.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_33.acc).
+Adding SRST signal on $flatten\sa.\pe_32.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_32.$procmux$208_Y, Q = \sa.pe_32.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$237 ($sdff) from module systolic_top (D = $flatten\sa.\pe_32.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_32.acc).
+Adding SRST signal on $flatten\sa.\pe_32.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_32.$procmux$218_Y, Q = \sa.pe_32.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$239 ($sdff) from module systolic_top (D = \sa.pe_31.a_out, Q = \sa.pe_32.a_out).
+Adding SRST signal on $flatten\sa.\pe_31.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_31.$procmux$208_Y, Q = \sa.pe_31.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$241 ($sdff) from module systolic_top (D = $flatten\sa.\pe_31.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_31.acc).
+Adding SRST signal on $flatten\sa.\pe_31.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_31.$procmux$218_Y, Q = \sa.pe_31.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$243 ($sdff) from module systolic_top (D = \sa.pe_30.a_out, Q = \sa.pe_31.a_out).
+Adding SRST signal on $flatten\sa.\pe_30.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_30.$procmux$208_Y, Q = \sa.pe_30.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$245 ($sdff) from module systolic_top (D = $flatten\sa.\pe_30.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_30.acc).
+Adding SRST signal on $flatten\sa.\pe_30.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_30.$procmux$218_Y, Q = \sa.pe_30.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$247 ($sdff) from module systolic_top (D = \sa.pe_30.a_in, Q = \sa.pe_30.a_out).
+Adding SRST signal on $flatten\sa.\pe_23.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_23.$procmux$208_Y, Q = \sa.pe_23.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$249 ($sdff) from module systolic_top (D = $flatten\sa.\pe_23.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_23.acc).
+Adding SRST signal on $flatten\sa.\pe_23.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_23.$procmux$213_Y, Q = \sa.pe_23.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$251 ($sdff) from module systolic_top (D = \sa.pe_13.b_out, Q = \sa.pe_23.b_out).
+Adding SRST signal on $flatten\sa.\pe_22.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_22.$procmux$208_Y, Q = \sa.pe_22.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$253 ($sdff) from module systolic_top (D = $flatten\sa.\pe_22.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_22.acc).
+Adding SRST signal on $flatten\sa.\pe_22.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_22.$procmux$213_Y, Q = \sa.pe_22.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$255 ($sdff) from module systolic_top (D = \sa.pe_12.b_out, Q = \sa.pe_22.b_out).
+Adding SRST signal on $flatten\sa.\pe_22.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_22.$procmux$218_Y, Q = \sa.pe_22.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$257 ($sdff) from module systolic_top (D = \sa.pe_21.a_out, Q = \sa.pe_22.a_out).
+Adding SRST signal on $flatten\sa.\pe_21.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_21.$procmux$208_Y, Q = \sa.pe_21.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$259 ($sdff) from module systolic_top (D = $flatten\sa.\pe_21.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_21.acc).
+Adding SRST signal on $flatten\sa.\pe_21.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_21.$procmux$213_Y, Q = \sa.pe_21.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$261 ($sdff) from module systolic_top (D = \sa.pe_11.b_out, Q = \sa.pe_21.b_out).
+Adding SRST signal on $flatten\sa.\pe_21.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_21.$procmux$218_Y, Q = \sa.pe_21.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$263 ($sdff) from module systolic_top (D = \sa.pe_20.a_out, Q = \sa.pe_21.a_out).
+Adding SRST signal on $flatten\sa.\pe_20.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_20.$procmux$208_Y, Q = \sa.pe_20.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$265 ($sdff) from module systolic_top (D = $flatten\sa.\pe_20.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_20.acc).
+Adding SRST signal on $flatten\sa.\pe_20.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_20.$procmux$213_Y, Q = \sa.pe_20.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$267 ($sdff) from module systolic_top (D = \sa.pe_10.b_out, Q = \sa.pe_20.b_out).
+Adding SRST signal on $flatten\sa.\pe_20.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_20.$procmux$218_Y, Q = \sa.pe_20.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$269 ($sdff) from module systolic_top (D = \sa.pe_20.a_in, Q = \sa.pe_20.a_out).
+Adding SRST signal on $flatten\sa.\pe_13.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_13.$procmux$208_Y, Q = \sa.pe_13.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$271 ($sdff) from module systolic_top (D = $flatten\sa.\pe_13.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_13.acc).
+Adding SRST signal on $flatten\sa.\pe_13.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_13.$procmux$213_Y, Q = \sa.pe_13.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$273 ($sdff) from module systolic_top (D = \sa.pe_03.b_out, Q = \sa.pe_13.b_out).
+Adding SRST signal on $flatten\sa.\pe_12.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_12.$procmux$208_Y, Q = \sa.pe_12.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$275 ($sdff) from module systolic_top (D = $flatten\sa.\pe_12.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_12.acc).
+Adding SRST signal on $flatten\sa.\pe_12.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_12.$procmux$213_Y, Q = \sa.pe_12.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$277 ($sdff) from module systolic_top (D = \sa.pe_02.b_out, Q = \sa.pe_12.b_out).
+Adding SRST signal on $flatten\sa.\pe_12.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_12.$procmux$218_Y, Q = \sa.pe_12.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$279 ($sdff) from module systolic_top (D = \sa.pe_11.a_out, Q = \sa.pe_12.a_out).
+Adding SRST signal on $flatten\sa.\pe_11.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_11.$procmux$208_Y, Q = \sa.pe_11.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$281 ($sdff) from module systolic_top (D = $flatten\sa.\pe_11.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_11.acc).
+Adding SRST signal on $flatten\sa.\pe_11.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_11.$procmux$213_Y, Q = \sa.pe_11.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$283 ($sdff) from module systolic_top (D = \sa.pe_01.b_out, Q = \sa.pe_11.b_out).
+Adding SRST signal on $flatten\sa.\pe_11.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_11.$procmux$218_Y, Q = \sa.pe_11.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$285 ($sdff) from module systolic_top (D = \sa.pe_10.a_out, Q = \sa.pe_11.a_out).
+Adding SRST signal on $flatten\sa.\pe_10.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_10.$procmux$208_Y, Q = \sa.pe_10.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$287 ($sdff) from module systolic_top (D = $flatten\sa.\pe_10.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_10.acc).
+Adding SRST signal on $flatten\sa.\pe_10.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_10.$procmux$213_Y, Q = \sa.pe_10.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$289 ($sdff) from module systolic_top (D = \sa.pe_00.b_out, Q = \sa.pe_10.b_out).
+Adding SRST signal on $flatten\sa.\pe_10.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_10.$procmux$218_Y, Q = \sa.pe_10.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$291 ($sdff) from module systolic_top (D = \sa.pe_10.a_in, Q = \sa.pe_10.a_out).
+Adding SRST signal on $flatten\sa.\pe_03.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_03.$procmux$208_Y, Q = \sa.pe_03.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$293 ($sdff) from module systolic_top (D = $flatten\sa.\pe_03.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_03.acc).
+Adding SRST signal on $flatten\sa.\pe_03.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_03.$procmux$213_Y, Q = \sa.pe_03.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$295 ($sdff) from module systolic_top (D = \sa.pe_03.b_in, Q = \sa.pe_03.b_out).
+Adding SRST signal on $flatten\sa.\pe_02.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_02.$procmux$208_Y, Q = \sa.pe_02.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$297 ($sdff) from module systolic_top (D = $flatten\sa.\pe_02.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_02.acc).
+Adding SRST signal on $flatten\sa.\pe_02.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_02.$procmux$213_Y, Q = \sa.pe_02.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$299 ($sdff) from module systolic_top (D = \sa.pe_02.b_in, Q = \sa.pe_02.b_out).
+Adding SRST signal on $flatten\sa.\pe_02.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_02.$procmux$218_Y, Q = \sa.pe_02.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$301 ($sdff) from module systolic_top (D = \sa.pe_01.a_out, Q = \sa.pe_02.a_out).
+Adding SRST signal on $flatten\sa.\pe_01.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_01.$procmux$208_Y, Q = \sa.pe_01.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$303 ($sdff) from module systolic_top (D = $flatten\sa.\pe_01.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_01.acc).
+Adding SRST signal on $flatten\sa.\pe_01.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_01.$procmux$213_Y, Q = \sa.pe_01.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$305 ($sdff) from module systolic_top (D = \sa.pe_01.b_in, Q = \sa.pe_01.b_out).
+Adding SRST signal on $flatten\sa.\pe_01.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_01.$procmux$218_Y, Q = \sa.pe_01.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$307 ($sdff) from module systolic_top (D = \sa.pe_00.a_out, Q = \sa.pe_01.a_out).
+Adding SRST signal on $flatten\sa.\pe_00.$procdff$229 ($dff) from module systolic_top (D = $flatten\sa.\pe_00.$procmux$208_Y, Q = \sa.pe_00.acc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$309 ($sdff) from module systolic_top (D = $flatten\sa.\pe_00.$add$/openlane/designs/systolic_array/src/pe.v:43$3_Y, Q = \sa.pe_00.acc).
+Adding SRST signal on $flatten\sa.\pe_00.$procdff$228 ($dff) from module systolic_top (D = $flatten\sa.\pe_00.$procmux$213_Y, Q = \sa.pe_00.b_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$311 ($sdff) from module systolic_top (D = \sa.pe_00.b_in, Q = \sa.pe_00.b_out).
+Adding SRST signal on $flatten\sa.\pe_00.$procdff$227 ($dff) from module systolic_top (D = $flatten\sa.\pe_00.$procmux$218_Y, Q = \sa.pe_00.a_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$313 ($sdff) from module systolic_top (D = \sa.pe_00.a_in, Q = \sa.pe_00.a_out).
+Adding SRST signal on $flatten\sa.$procdff$226 ($dff) from module systolic_top (D = $flatten\sa.$procmux$198_Y, Q = \sa.cycle_count, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$315 ($sdff) from module systolic_top (D = $flatten\sa.$add$/openlane/designs/systolic_array/src/systolic_array.v:160$86_Y, Q = \sa.cycle_count).
+Adding SRST signal on $flatten\sa.$procdff$225 ($dff) from module systolic_top (D = $flatten\sa.$procmux$203_Y, Q = \sa.valid_out, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$319 ($sdff) from module systolic_top (D = $flatten\sa.$ternary$/openlane/designs/systolic_array/src/systolic_array.v:162$88_Y, Q = \sa.valid_out).
+
+26.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 89 unused cells and 89 unused wires.
+<suppressed ~90 debug messages>
+
+26.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+26.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+26.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+26.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+26.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+26.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+26.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+26.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+26.16. Finished OPT passes. (There is nothing left to do.)
+
+27. Executing WREDUCE pass (reducing word size of cells).
+Removed top 3 bits (of 4) from port B of cell systolic_top.$add$/openlane/designs/systolic_array/src/systolic_top.v:113$92 ($add).
+Removed top 1 bits (of 4) from port B of cell systolic_top.$procmux$128_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell systolic_top.$procmux$129_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell systolic_top.$procmux$130_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell systolic_top.$procmux$131_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell systolic_top.$procmux$137_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell systolic_top.$procmux$143_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell systolic_top.$flatten\sa.$ge$/openlane/designs/systolic_array/src/systolic_array.v:162$87 ($ge).
+Removed top 3 bits (of 4) from port B of cell systolic_top.$flatten\sa.$add$/openlane/designs/systolic_array/src/systolic_array.v:160$86 ($add).
+Removed top 1 bits (of 4) from port B of cell systolic_top.$flatten\sa.$lt$/openlane/designs/systolic_array/src/systolic_array.v:159$85 ($lt).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port A of cell systolic_top.$flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 16 bits (of 24) from port B of cell systolic_top.$flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from port Y of cell systolic_top.$flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 8 bits (of 24) from wire systolic_top.$flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2_Y.
+Removed top 1 bits (of 24) from wire systolic_top.c_00.
+Removed top 1 bits (of 24) from wire systolic_top.c_01.
+
+28. Executing PEEPOPT pass (run peephole optimizers).
+
+29. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+30. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module systolic_top:
+  creating $macc model for $add$/openlane/designs/systolic_array/src/systolic_top.v:113$92 ($add).
+  creating $macc model for $flatten\sa.$add$/openlane/designs/systolic_array/src/systolic_array.v:160$86 ($add).
+  creating $macc model for $flatten\sa.\pe_00.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_01.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_02.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_03.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_10.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_11.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_12.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_13.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_20.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_21.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_22.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_23.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_30.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_31.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_32.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $macc model for $flatten\sa.\pe_33.$add$/openlane/designs/systolic_array/src/pe.v:43$3 ($add).
+  creating $macc model for $flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2 ($mul).
+  creating $alu model for $macc $flatten\sa.\pe_33.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_32.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_31.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_30.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_23.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_22.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_21.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_20.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_13.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_12.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_11.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_10.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_03.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_02.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_01.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.\pe_00.$add$/openlane/designs/systolic_array/src/pe.v:43$3.
+  creating $alu model for $macc $flatten\sa.$add$/openlane/designs/systolic_array/src/systolic_array.v:160$86.
+  creating $alu model for $macc $add$/openlane/designs/systolic_array/src/systolic_top.v:113$92.
+  creating $macc cell for $flatten\sa.\pe_12.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$339
+  creating $macc cell for $flatten\sa.\pe_23.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$340
+  creating $macc cell for $flatten\sa.\pe_11.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$341
+  creating $macc cell for $flatten\sa.\pe_20.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$342
+  creating $macc cell for $flatten\sa.\pe_10.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$343
+  creating $macc cell for $flatten\sa.\pe_30.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$344
+  creating $macc cell for $flatten\sa.\pe_03.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$345
+  creating $macc cell for $flatten\sa.\pe_22.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$346
+  creating $macc cell for $flatten\sa.\pe_02.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$347
+  creating $macc cell for $flatten\sa.\pe_31.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$348
+  creating $macc cell for $flatten\sa.\pe_01.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$349
+  creating $macc cell for $flatten\sa.\pe_13.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$350
+  creating $macc cell for $flatten\sa.\pe_00.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$351
+  creating $macc cell for $flatten\sa.\pe_32.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$352
+  creating $macc cell for $flatten\sa.\pe_21.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$353
+  creating $macc cell for $flatten\sa.\pe_33.$mul$/openlane/designs/systolic_array/src/pe.v:43$2: $auto$alumacc.cc:365:replace_macc$354
+  creating $alu model for $flatten\sa.$ge$/openlane/designs/systolic_array/src/systolic_array.v:162$87 ($ge): new $alu
+  creating $alu model for $flatten\sa.$lt$/openlane/designs/systolic_array/src/systolic_array.v:159$85 ($lt): new $alu
+  creating $alu cell for $flatten\sa.$lt$/openlane/designs/systolic_array/src/systolic_array.v:159$85: $auto$alumacc.cc:485:replace_alu$357
+  creating $alu cell for $flatten\sa.$ge$/openlane/designs/systolic_array/src/systolic_array.v:162$87: $auto$alumacc.cc:485:replace_alu$368
+  creating $alu cell for $add$/openlane/designs/systolic_array/src/systolic_top.v:113$92: $auto$alumacc.cc:485:replace_alu$377
+  creating $alu cell for $flatten\sa.$add$/openlane/designs/systolic_array/src/systolic_array.v:160$86: $auto$alumacc.cc:485:replace_alu$380
+  creating $alu cell for $flatten\sa.\pe_00.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$383
+  creating $alu cell for $flatten\sa.\pe_01.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$386
+  creating $alu cell for $flatten\sa.\pe_02.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$389
+  creating $alu cell for $flatten\sa.\pe_03.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$392
+  creating $alu cell for $flatten\sa.\pe_10.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$395
+  creating $alu cell for $flatten\sa.\pe_11.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$398
+  creating $alu cell for $flatten\sa.\pe_12.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$401
+  creating $alu cell for $flatten\sa.\pe_13.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$404
+  creating $alu cell for $flatten\sa.\pe_20.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$407
+  creating $alu cell for $flatten\sa.\pe_21.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$410
+  creating $alu cell for $flatten\sa.\pe_22.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$413
+  creating $alu cell for $flatten\sa.\pe_23.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$416
+  creating $alu cell for $flatten\sa.\pe_30.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$419
+  creating $alu cell for $flatten\sa.\pe_31.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$422
+  creating $alu cell for $flatten\sa.\pe_32.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$425
+  creating $alu cell for $flatten\sa.\pe_33.$add$/openlane/designs/systolic_array/src/pe.v:43$3: $auto$alumacc.cc:485:replace_alu$428
+  created 20 $alu and 16 $macc cells.
+
+31. Executing SHARE pass (SAT-based resource sharing).
+
+32. Executing OPT pass (performing simple optimizations).
+
+32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+32.16. Finished OPT passes. (There is nothing left to do.)
+
+33. Executing MEMORY pass.
+
+33.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+33.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+33.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+33.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+33.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+33.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+33.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+33.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+33.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+33.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+34. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+35. Executing OPT pass (performing simple optimizations).
+
+35.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+<suppressed ~5 debug messages>
+
+35.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+35.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+35.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 3 unused cells and 4 unused wires.
+<suppressed ~4 debug messages>
+
+35.5. Finished fast OPT passes.
+
+36. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+37. Executing OPT pass (performing simple optimizations).
+
+37.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+37.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+37.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+37.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+37.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+37.6. Executing OPT_SHARE pass.
+
+37.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+37.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+37.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+37.10. Finished OPT passes. (There is nothing left to do.)
+
+38. Executing TECHMAP pass (map to technology primitives).
+
+38.1. Executing Verilog-2005 frontend: /build/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/build/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+38.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$ee721315a7b0169d82611b9aea01747035b97792\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper maccmap for cells of type $macc.
+  add \sa.pe_11.a_out * \sa.pe_02.b_out (8x8 bits, unsigned)
+Using template $paramod$adbaf76fa5a3091a329503792521395f8ff4d1a4\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+  add \sa.pe_20.a_out * \sa.pe_11.b_out (8x8 bits, unsigned)
+  add \sa.pe_00.a_out * \sa.pe_01.b_in (8x8 bits, unsigned)
+  add \sa.pe_02.a_out * \sa.pe_03.b_in (8x8 bits, unsigned)
+  add \sa.pe_10.a_out * \sa.pe_01.b_out (8x8 bits, unsigned)
+  add \sa.pe_01.a_out * \sa.pe_02.b_in (8x8 bits, unsigned)
+  add \sa.pe_32.a_out * \sa.pe_23.b_out (8x8 bits, unsigned)
+  add \sa.pe_10.a_in * \sa.pe_00.b_out (8x8 bits, unsigned)
+  add \sa.pe_00.a_in * \sa.pe_00.b_in (8x8 bits, unsigned)
+  add \sa.pe_22.a_out * \sa.pe_13.b_out (8x8 bits, unsigned)
+  add \sa.pe_20.a_in * \sa.pe_10.b_out (8x8 bits, unsigned)
+  add \sa.pe_30.a_in * \sa.pe_20.b_out (8x8 bits, unsigned)
+  add \sa.pe_21.a_out * \sa.pe_12.b_out (8x8 bits, unsigned)
+  add \sa.pe_30.a_out * \sa.pe_21.b_out (8x8 bits, unsigned)
+  add \sa.pe_12.a_out * \sa.pe_03.b_out (8x8 bits, unsigned)
+  add \sa.pe_31.a_out * \sa.pe_22.b_out (8x8 bits, unsigned)
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~4625 debug messages>
+
+39. Executing OPT pass (performing simple optimizations).
+
+39.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+<suppressed ~7382 debug messages>
+
+39.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+<suppressed ~129 debug messages>
+Removed a total of 43 cells.
+
+39.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+39.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 718 unused cells and 3020 unused wires.
+<suppressed ~719 debug messages>
+
+39.5. Finished fast OPT passes.
+
+40. Executing ABC pass (technology mapping using ABC).
+
+40.1. Extracting gate netlist of module `\systolic_top' to `<abc-temp-dir>/input.blif'..
+Extracted 8486 gates and 9330 wires to a netlist network with 843 inputs and 460 outputs.
+
+40.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+40.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:               NOT cells:      274
+ABC RESULTS:               AND cells:      831
+ABC RESULTS:             ORNOT cells:      425
+ABC RESULTS:               NOR cells:      745
+ABC RESULTS:              NAND cells:      407
+ABC RESULTS:               XOR cells:     1604
+ABC RESULTS:              XNOR cells:      815
+ABC RESULTS:            ANDNOT cells:     2585
+ABC RESULTS:                OR cells:     1057
+ABC RESULTS:        internal signals:     8027
+ABC RESULTS:           input signals:      843
+ABC RESULTS:          output signals:      460
+Removing temp directory.
+
+41. Executing OPT pass (performing simple optimizations).
+
+41.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+41.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+41.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+41.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 3363 unused wires.
+<suppressed ~1 debug messages>
+
+41.5. Finished fast OPT passes.
+
+42. Executing HIERARCHY pass (managing design hierarchy).
+
+42.1. Analyzing design hierarchy..
+Top module:  \systolic_top
+
+42.2. Analyzing design hierarchy..
+Top module:  \systolic_top
+Removed 0 unused modules.
+
+43. Printing statistics.
+
+=== systolic_top ===
+
+   Number of wires:               8586
+   Number of wire bits:          12393
+   Number of public wires:         262
+   Number of public wire bits:    3327
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9328
+     $_ANDNOT_                    2585
+     $_AND_                        830
+     $_MUX_                          1
+     $_NAND_                       407
+     $_NOR_                        745
+     $_NOT_                        274
+     $_ORNOT_                      425
+     $_OR_                        1056
+     $_SDFFE_PP0P_                 585
+     $_SDFF_PP0_                     1
+     $_XNOR_                       815
+     $_XOR_                       1604
+
+44. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_top...
+Found and reported 0 problems.
+
+45. Generating Graphviz representation of design.
+Writing dot description to `/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/post_techmap.dot'.
+Dumping module systolic_top to page 1.
+
+46. Executing SHARE pass (SAT-based resource sharing).
+
+47. Executing OPT pass (performing simple optimizations).
+
+47.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+47.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+47.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \systolic_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+47.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \systolic_top.
+Performed a total of 0 changes.
+
+47.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\systolic_top'.
+Removed a total of 0 cells.
+
+47.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+47.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+
+47.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module systolic_top.
+
+47.9. Finished OPT passes. (There is nothing left to do.)
+
+48. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 220 unused wires.
+<suppressed ~220 debug messages>
+
+49. Printing statistics.
+
+=== systolic_top ===
+
+   Number of wires:               8366
+   Number of wire bits:           9975
+   Number of public wires:          42
+   Number of public wire bits:     909
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9328
+     $_ANDNOT_                    2585
+     $_AND_                        830
+     $_MUX_                          1
+     $_NAND_                       407
+     $_NOR_                        745
+     $_NOT_                        274
+     $_ORNOT_                      425
+     $_OR_                        1056
+     $_SDFFE_PP0P_                 585
+     $_SDFF_PP0_                     1
+     $_XNOR_                       815
+     $_XOR_                       1604
+
+mapping tbuf
+
+50. Executing TECHMAP pass (map to technology primitives).
+
+50.1. Executing Verilog-2005 frontend: /home/kushagra/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/home/kushagra/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_TBUF_'.
+Successfully finished Verilog frontend.
+
+50.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+51. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+52. Executing TECHMAP pass (map to technology primitives).
+
+52.1. Executing Verilog-2005 frontend: /home/kushagra/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/home/kushagra/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+52.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+53. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+54. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+54.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\systolic_top':
+  mapped 586 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.
+
+55. Printing statistics.
+
+=== systolic_top ===
+
+   Number of wires:               9537
+   Number of wire bits:          11146
+   Number of public wires:          42
+   Number of public wire bits:     909
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10499
+     $_ANDNOT_                    2585
+     $_AND_                        830
+     $_MUX_                       1172
+     $_NAND_                       407
+     $_NOR_                        745
+     $_NOT_                        274
+     $_ORNOT_                      425
+     $_OR_                        1056
+     $_XNOR_                       815
+     $_XOR_                       1604
+     sky130_fd_sc_hd__dfxtp_2      586
+
+[INFO]: USING STRATEGY AREA 0
+
+56. Executing ABC pass (technology mapping using ABC).
+
+56.1. Extracting gate netlist of module `\systolic_top' to `/tmp/yosys-abc-mfby3G/input.blif'..
+Extracted 9913 gates and 10758 wires to a netlist network with 844 inputs and 586 outputs.
+
+56.1.1. Executing ABC.
+Running ABC command: "/build/bin/yosys-abc" -s -f /tmp/yosys-abc-mfby3G/abc.script 2>&1
+ABC: ABC command line: "source /tmp/yosys-abc-mfby3G/abc.script".
+ABC: 
+ABC: + read_blif /tmp/yosys-abc-mfby3G/input.blif 
+ABC: + read_lib -w /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/trimmed.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.06 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130A_merged" from "/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/trimmed.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use).  Time =     0.08 sec
+ABC: Memory =    9.54 MB. Time =     0.08 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/synthesis.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2".
+ABC: Setting output load to be 33.442001.
+ABC: + read_constr /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/synthesis.sdc 
+ABC: + fx 
+ABC: + mfs 
+ABC: + strash 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + retime -D -D 20000 -M 5 
+ABC: + scleanup 
+ABC: Error: The network is combinational.
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + fraig_restore 
+ABC: + amap -m -Q 0.1 -F 20 -A 20 -C 5000 
+ABC: + retime -D -D 20000 
+ABC: + &get -n 
+ABC: + &st 
+ABC: + &dch 
+ABC: + &nf 
+ABC: + &put 
+ABC: + buffer -N 10 -S 750.0 
+ABC: + upsize -D 20000 
+ABC: Current delay (7351.01 ps) does not exceed the target delay (20000.00 ps). Upsizing is not performed.
+ABC: + dnsize -D 20000 
+ABC: + stime -p 
+ABC: WireLoad = "none"  Gates =   7967 (  8.9 %)   Cap = 10.4 ff (  2.0 %)   Area =    73082.59 ( 91.0 %)   Delay =  7736.94 ps  (  1.1 %)               
+ABC: Path  0 --      29 : 0    3 pi                        A =   0.00  Df =  18.7  -10.7 ps  S =  31.6 ps  Cin =  0.0 ff  Cout =   5.3 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --    2452 : 1   10 sky130_fd_sc_hd__buf_1    A =   3.75  Df = 414.7 -180.4 ps  S = 509.0 ps  Cin =  2.1 ff  Cout =  43.3 ff  Cmax = 130.0 ff  G = 1945  
+ABC: Path  2 --    6445 : 4    7 sky130_fd_sc_hd__nor4b_2  A =  15.01  Df = 943.8 -409.3 ps  S = 521.0 ps  Cin =  3.7 ff  Cout =  19.0 ff  Cmax =  65.0 ff  G =  493  
+ABC: Path  3 --    6459 : 1   10 sky130_fd_sc_hd__buf_1    A =   3.75  Df =1294.7 -534.6 ps  S = 347.8 ps  Cin =  2.1 ff  Cout =  29.3 ff  Cmax = 130.0 ff  G = 1315  
+ABC: Path  4 --    8433 : 4    3 sky130_fd_sc_hd__a22o_2   A =  10.01  Df =1538.8 -249.8 ps  S =  80.5 ps  Cin =  2.3 ff  Cout =  11.7 ff  Cmax = 301.2 ff  G =  475  
+ABC: Path  5 --    8435 : 2    4 sky130_fd_sc_hd__nor2_2   A =   6.26  Df =1596.7 -148.4 ps  S = 144.6 ps  Cin =  4.4 ff  Cout =  10.9 ff  Cmax = 141.9 ff  G =  232  
+ABC: Path  6 --    8576 : 5    2 sky130_fd_sc_hd__o32a_2   A =  11.26  Df =1962.4 -336.6 ps  S =  61.9 ps  Cin =  2.3 ff  Cout =   6.0 ff  Cmax = 300.3 ff  G =  245  
+ABC: Path  7 --    8577 : 4    2 sky130_fd_sc_hd__or4_2    A =   8.76  Df =2520.8 -266.8 ps  S = 114.3 ps  Cin =  1.5 ff  Cout =   6.2 ff  Cmax = 310.4 ff  G =  403  
+ABC: Path  8 --    8611 : 2    2 sky130_fd_sc_hd__and2b_2  A =   8.76  Df =2748.0 -347.4 ps  S =  50.3 ps  Cin =  1.6 ff  Cout =   6.0 ff  Cmax = 310.4 ff  G =  363  
+ABC: Path  9 --    8612 : 3    3 sky130_fd_sc_hd__or3_2    A =   7.51  Df =3213.0 -667.5 ps  S = 116.8 ps  Cin =  1.5 ff  Cout =  15.4 ff  Cmax = 310.4 ff  G =  975  
+ABC: Path 10 --    8614 : 2    2 sky130_fd_sc_hd__nand2_2  A =   6.26  Df =3323.7 -437.0 ps  S =  81.2 ps  Cin =  4.4 ff  Cout =  11.5 ff  Cmax = 295.7 ff  G =  250  
+ABC: Path 11 --    8635 : 2    2 sky130_fd_sc_hd__xnor2_2  A =  16.27  Df =3487.6 -272.5 ps  S = 184.0 ps  Cin =  8.5 ff  Cout =  10.1 ff  Cmax = 121.8 ff  G =  115  
+ABC: Path 12 --    8636 : 2    2 sky130_fd_sc_hd__xnor2_2  A =  16.27  Df =3667.9 -183.6 ps  S = 183.8 ps  Cin =  8.5 ff  Cout =  10.0 ff  Cmax = 121.8 ff  G =  115  
+ABC: Path 13 --    8637 : 2    2 sky130_fd_sc_hd__xnor2_2  A =  16.27  Df =3870.5 -190.6 ps  S = 205.1 ps  Cin =  8.5 ff  Cout =  11.9 ff  Cmax = 121.8 ff  G =  134  
+ABC: Path 14 --    8648 : 4    2 sky130_fd_sc_hd__a31o_2   A =   8.76  Df =4150.9 -161.2 ps  S =  86.8 ps  Cin =  2.4 ff  Cout =  11.8 ff  Cmax = 271.9 ff  G =  481  
+ABC: Path 15 --    8721 : 3    3 sky130_fd_sc_hd__a21o_2   A =   8.76  Df =4369.1 -120.1 ps  S =  79.7 ps  Cin =  2.4 ff  Cout =  13.4 ff  Cmax = 309.5 ff  G =  546  
+ABC: Path 16 --    8769 : 4    4 sky130_fd_sc_hd__a211o_2  A =  10.01  Df =4731.5 -322.3 ps  S =  71.8 ps  Cin =  2.4 ff  Cout =  11.9 ff  Cmax = 325.0 ff  G =  487  
+ABC: Path 17 --    8793 : 3    3 sky130_fd_sc_hd__a21o_2   A =   8.76  Df =4971.6 -410.1 ps  S =  69.6 ps  Cin =  2.4 ff  Cout =  11.4 ff  Cmax = 309.5 ff  G =  461  
+ABC: Path 18 --    8795 : 3    2 sky130_fd_sc_hd__and3_2   A =   7.51  Df =5190.7 -162.9 ps  S =  64.6 ps  Cin =  1.5 ff  Cout =   7.4 ff  Cmax = 309.5 ff  G =  461  
+ABC: Path 19 --    8796 : 5    3 sky130_fd_sc_hd__a2111o_2 A =  12.51  Df =5551.9 -277.0 ps  S =  79.4 ps  Cin =  2.4 ff  Cout =   8.6 ff  Cmax = 324.1 ff  G =  342  
+ABC: Path 20 --    8835 : 4    4 sky130_fd_sc_hd__a31o_2   A =   8.76  Df =5824.4 -358.2 ps  S =  94.7 ps  Cin =  2.4 ff  Cout =  13.7 ff  Cmax = 271.9 ff  G =  556  
+ABC: Path 21 --    8885 : 5    4 sky130_fd_sc_hd__o32a_2   A =  11.26  Df =6247.1 -337.7 ps  S =  83.6 ps  Cin =  2.3 ff  Cout =  13.2 ff  Cmax = 300.3 ff  G =  551  
+ABC: Path 22 --    8909 : 5    8 sky130_fd_sc_hd__o32ai_2  A =  16.27  Df =6777.2 -563.0 ps  S = 550.2 ps  Cin =  4.4 ff  Cout =  27.0 ff  Cmax =  88.8 ff  G =  592  
+ABC: Path 23 --    8913 : 3    3 sky130_fd_sc_hd__and3_2   A =   7.51  Df =7076.2 -592.2 ps  S =  85.9 ps  Cin =  1.5 ff  Cout =  10.8 ff  Cmax = 309.5 ff  G =  685  
+ABC: Path 24 --    8916 : 2    2 sky130_fd_sc_hd__nand2_2  A =   6.26  Df =7138.9 -580.2 ps  S =  54.9 ps  Cin =  4.4 ff  Cout =   6.6 ff  Cmax = 295.7 ff  G =  142  
+ABC: Path 25 --    8921 : 5    1 sky130_fd_sc_hd__a221oi_2 A =  15.01  Df =7736.9 -713.3 ps  S = 679.7 ps  Cin =  4.5 ff  Cout =  33.4 ff  Cmax =  96.1 ff  G =  746  
+ABC: Start-point = pi28 (\step [0]).  End-point = po547 ($auto$rtlil.cc:2607:MuxGate$29758).
+ABC: + print_stats -m 
+ABC: netlist                       : i/o =  844/  586  lat =    0  nd =  7967  edge =  20536  area =73096.34  delay =29.00  lev = 29
+ABC: + write_blif /tmp/yosys-abc-mfby3G/output.blif 
+
+56.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__or4bb_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a311o_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and4b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__a221o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:       37
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o32a_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_2 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_2 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:      112
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_2 cells:       92
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:      187
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:      139
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_2 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:      145
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:      270
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2a_2 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__or2b_2 cells:      167
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:       69
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:      680
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:       57
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_2 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:      435
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:      642
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:      136
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:      146
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:      382
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:      235
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:       26
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:      442
+ABC RESULTS:   sky130_fd_sc_hd__o311a_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:       40
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:      388
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:      650
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:      161
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:      213
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:      569
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:      184
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:      452
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:      376
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:       73
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:       69
+ABC RESULTS:        internal signals:     9328
+ABC RESULTS:           input signals:      844
+ABC RESULTS:          output signals:      586
+Removing temp directory.
+
+57. Executing SETUNDEF pass (replace undef values with defined constants).
+
+58. Executing HILOMAP pass (mapping to constant drivers).
+
+59. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+60. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \systolic_top..
+Removed 0 unused cells and 11145 unused wires.
+<suppressed ~65 debug messages>
+
+61. Executing INSBUF pass (insert buffer cells for connected wires).
+
+62. Executing CHECK pass (checking for obvious problems).
+Checking module systolic_top...
+Warning: Wire systolic_top.\valid_out is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [383] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [382] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [381] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [380] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [379] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [378] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [377] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [376] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [375] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [374] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [373] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [372] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [371] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [370] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [369] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [368] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [367] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [366] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [365] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [364] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [363] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [362] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [361] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [360] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [359] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [358] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [357] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [356] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [355] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [354] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [353] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [352] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [351] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [350] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [349] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [348] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [347] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [346] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [345] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [344] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [343] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [342] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [341] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [340] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [339] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [338] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [337] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [336] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [335] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [334] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [333] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [332] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [331] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [330] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [329] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [328] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [327] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [326] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [325] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [324] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [323] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [322] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [321] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [320] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [319] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [318] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [317] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [316] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [315] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [314] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [313] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [312] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [311] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [310] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [309] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [308] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [307] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [306] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [305] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [304] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [303] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [302] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [301] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [300] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [299] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [298] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [297] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [296] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [295] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [294] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [293] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [292] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [291] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [290] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [289] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [288] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [287] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [286] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [285] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [284] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [283] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [282] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [281] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [280] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [279] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [278] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [277] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [276] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [275] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [274] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [273] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [272] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [271] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [270] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [269] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [268] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [267] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [266] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [265] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [264] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [263] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [262] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [261] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [260] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [259] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [258] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [257] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [256] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [255] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [254] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [253] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [252] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [251] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [250] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [249] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [248] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [247] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [246] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [245] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [244] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [243] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [242] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [241] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [240] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [239] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [238] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [237] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [236] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [235] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [234] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [233] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [232] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [231] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [230] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [229] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [228] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [227] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [226] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [225] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [224] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [223] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [222] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [221] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [220] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [219] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [218] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [217] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [216] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [215] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [214] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [213] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [212] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [211] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [210] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [209] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [208] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [207] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [206] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [205] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [204] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [203] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [202] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [201] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [200] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [199] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [198] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [197] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [196] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [195] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [194] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [193] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [192] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [191] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [190] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [189] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [188] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [187] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [186] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [185] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [184] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [183] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [182] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [181] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [180] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [179] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [178] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [177] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [176] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [175] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [174] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [173] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [172] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [171] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [170] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [169] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [168] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [167] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [166] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [165] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [164] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [163] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [162] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [161] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [160] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [159] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [158] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [157] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [156] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [155] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [154] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [153] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [152] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [151] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [150] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [149] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [148] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [147] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [146] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [145] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [144] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [143] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [142] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [141] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [140] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [139] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [138] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [137] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [136] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [135] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [134] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [133] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [132] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [131] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [130] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [129] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [128] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [127] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [126] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [125] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [124] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [123] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [122] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [121] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [120] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [119] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [118] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [117] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [116] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [115] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [114] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [113] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [112] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [111] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [110] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [109] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [108] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [107] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [106] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [105] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [104] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [103] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [102] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [101] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [100] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [99] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [98] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [97] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [96] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [95] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [94] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [93] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [92] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [91] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [90] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [89] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [88] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [87] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [86] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [85] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [84] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [83] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [82] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [81] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [80] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [79] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [78] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [77] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [76] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [75] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [74] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [73] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [72] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [71] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [70] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [69] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [68] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [67] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [66] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [65] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [64] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [63] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [62] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [61] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [60] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [59] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [58] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [57] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [56] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [55] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [54] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [53] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [52] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [51] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [50] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [49] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [48] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [47] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [46] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [45] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [44] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [43] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [42] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [41] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [40] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [39] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [38] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [37] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [36] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [35] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [34] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [33] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [32] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [31] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [30] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [29] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [28] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [27] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [26] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [25] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [24] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [23] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [22] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [21] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [20] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [19] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [18] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [17] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [16] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [15] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [14] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [13] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [12] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [11] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [10] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [9] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [8] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [7] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [6] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [5] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [4] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [3] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [2] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [1] is used but has no driver.
+Warning: Wire systolic_top.\matrix_c [0] is used but has no driver.
+Found and reported 385 problems.
+
+63. Printing statistics.
+
+=== systolic_top ===
+
+   Number of wires:               8175
+   Number of wire bits:           8812
+   Number of public wires:         208
+   Number of public wire bits:     845
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8553
+     sky130_fd_sc_hd__a2111o_2       4
+     sky130_fd_sc_hd__a2111oi_2      3
+     sky130_fd_sc_hd__a211o_2       51
+     sky130_fd_sc_hd__a211oi_2      36
+     sky130_fd_sc_hd__a21bo_2      112
+     sky130_fd_sc_hd__a21boi_2      44
+     sky130_fd_sc_hd__a21o_2       382
+     sky130_fd_sc_hd__a21oi_2      452
+     sky130_fd_sc_hd__a221o_2        1
+     sky130_fd_sc_hd__a221oi_2       4
+     sky130_fd_sc_hd__a22o_2       270
+     sky130_fd_sc_hd__a22oi_2       92
+     sky130_fd_sc_hd__a311o_2        8
+     sky130_fd_sc_hd__a31o_2       161
+     sky130_fd_sc_hd__a31oi_2       25
+     sky130_fd_sc_hd__a32o_2         9
+     sky130_fd_sc_hd__a32oi_2        2
+     sky130_fd_sc_hd__a41o_2        17
+     sky130_fd_sc_hd__and2_2       388
+     sky130_fd_sc_hd__and2b_2      136
+     sky130_fd_sc_hd__and3_2       376
+     sky130_fd_sc_hd__and3b_2       21
+     sky130_fd_sc_hd__and4_2       213
+     sky130_fd_sc_hd__and4b_2        1
+     sky130_fd_sc_hd__and4bb_2      12
+     sky130_fd_sc_hd__buf_1        569
+     sky130_fd_sc_hd__dfxtp_2      586
+     sky130_fd_sc_hd__inv_2        139
+     sky130_fd_sc_hd__mux2_2        69
+     sky130_fd_sc_hd__mux4_2         6
+     sky130_fd_sc_hd__nand2_2      642
+     sky130_fd_sc_hd__nand3_2      187
+     sky130_fd_sc_hd__nand4_2      145
+     sky130_fd_sc_hd__nor2_2       650
+     sky130_fd_sc_hd__nor3_2        73
+     sky130_fd_sc_hd__nor3b_2        6
+     sky130_fd_sc_hd__nor4_2         3
+     sky130_fd_sc_hd__nor4b_2        3
+     sky130_fd_sc_hd__o2111a_2       2
+     sky130_fd_sc_hd__o211a_2      235
+     sky130_fd_sc_hd__o211ai_2      40
+     sky130_fd_sc_hd__o21a_2       184
+     sky130_fd_sc_hd__o21ai_2      146
+     sky130_fd_sc_hd__o21ba_2       69
+     sky130_fd_sc_hd__o21bai_2      27
+     sky130_fd_sc_hd__o221a_2        9
+     sky130_fd_sc_hd__o22a_2         7
+     sky130_fd_sc_hd__o22ai_2       13
+     sky130_fd_sc_hd__o2bb2a_2      30
+     sky130_fd_sc_hd__o2bb2ai_2      4
+     sky130_fd_sc_hd__o311a_2       10
+     sky130_fd_sc_hd__o31a_2        37
+     sky130_fd_sc_hd__o31ai_2       11
+     sky130_fd_sc_hd__o32a_2         7
+     sky130_fd_sc_hd__o32ai_2        2
+     sky130_fd_sc_hd__or2_2        442
+     sky130_fd_sc_hd__or2b_2       167
+     sky130_fd_sc_hd__or3_2         57
+     sky130_fd_sc_hd__or3b_2        13
+     sky130_fd_sc_hd__or4_2         26
+     sky130_fd_sc_hd__or4bb_2        2
+     sky130_fd_sc_hd__xnor2_2      680
+     sky130_fd_sc_hd__xor2_2       435
+
+   Chip area for module '\systolic_top': 85547.046400
+
+64. Executing Verilog backend.
+Dumping module `\systolic_top'.
+
+Warnings: 385 unique messages, 385 total
+End of script. Logfile hash: d3257bf010, CPU: user 6.05s system 0.10s, MEM: 74.54 MB peak
+Yosys 0.30+48 (git sha1 14d50a176d5, gcc 8.3.1 -fPIC -Os)
+Time spent: 73% 2x abc (16 sec), 7% 26x opt_expr (1 sec), ...

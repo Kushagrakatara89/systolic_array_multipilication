@@ -1,0 +1,162 @@
+Sat Mar 14 09:35:49 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/lefutil.py get_metal_layers -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/layers.list /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef"
+
+Sat Mar 14 09:35:49 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.nom.lef -i /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef {/home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Sat Mar 14 09:35:49 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.min.lef -i /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef {/home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Sat Mar 14 09:35:49 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.max.lef -i /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__max.tlef {/home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Sat Mar 14 09:35:50 UTC 2026 - Executing "python3 /openlane/scripts/mergeLib.py --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/merged.lib --name sky130A_merged /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+Sat Mar 14 09:35:50 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/trimmed.lib.exclude.list --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/trimmed.lib /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/merged.lib"
+
+Sat Mar 14 09:35:50 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts.lib.exclude.list --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts.lib /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+Sat Mar 14 09:35:50 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts-fastest.lib.exclude.list --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts-fastest.lib /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts-slowest.lib.exclude.list --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/cts/cts-slowest.lib /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "python3 /openlane/scripts/new_tracks.py -i /home/kushagra/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tracks.info -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/routing/config.tracks"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "echo {OpenLane ff5509f65b17bfa4068d5336495ab1718987ff69} > /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/OPENLANE_COMMIT"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "bash -c {verilator  --lint-only  -Wall  --Wno-DECLFILENAME  --top-module systolic_top  /openlane/designs/systolic_array/src/pe.v /openlane/designs/systolic_array/src/systolic_array.v /openlane/designs/systolic_array/src/systolic_top.v -Wno-fatal --relative-includes |& tee /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/synthesis/linter.log /dev/null}"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "sed -E {s/^([[:space:]]+)pg_pin(.*)/\1pin\2\n\1    direction : "inout";/g} /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib > /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/1-sky130_fd_sc_hd__tt_025C_1v80.no_pg.lib"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "sed -E {s/^([[:space:]]+)pg_pin(.*)/\1pin\2\n\1    direction : "inout";/g} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/trimmed.lib > /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/synthesis/1-trimmed.no_pg.lib"
+
+Sat Mar 14 09:35:51 UTC 2026 - Executing "yosys -c /openlane/scripts/yosys/synth.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/synthesis/1-synthesis.log"
+
+Sat Mar 14 09:36:14 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/results\/synthesis\/systolic_top.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:36:14 UTC 2026 - Executing "sed -i.bak /defparam/d /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/synthesis/systolic_top.v"
+
+Sat Mar 14 09:36:14 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/synthesis/2-sta.log"
+
+Sat Mar 14 09:36:16 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/floorplan.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/floorplan/3-initial_fp.log"
+
+Sat Mar 14 09:36:16 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/defutil.py extract_core_dims --output-data /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/dimensions.txt --input-lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.nom.lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/floorplan/3-initial_fp.def"
+
+Sat Mar 14 09:36:17 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/ioplacer.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/floorplan/4-io.log"
+
+Sat Mar 14 09:36:17 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/tapcell.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/floorplan/5-tap.log"
+
+Sat Mar 14 09:36:18 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/pdn.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/floorplan/6-pdn.log"
+
+Sat Mar 14 09:36:20 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/gpl.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/placement/7-global.log"
+
+Sat Mar 14 09:36:39 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/placement\/7-global.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:36:39 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/placement/8-gpl_sta.log"
+
+Sat Mar 14 09:36:41 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/resizer.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/placement/9-resizer.log"
+
+Sat Mar 14 09:36:49 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/placement\/9-resizer.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:36:50 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/dpl.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/placement/10-detailed.log"
+
+Sat Mar 14 09:36:51 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/results\/placement\/systolic_top.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:36:51 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/placement/11-dpl_sta.log"
+
+Sat Mar 14 09:36:53 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/cts.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/cts/12-cts.log"
+
+Sat Mar 14 09:37:29 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/cts/13-cts_sta.log"
+
+Sat Mar 14 09:37:34 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/resizer_timing.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/cts/14-resizer.log"
+
+Sat Mar 14 09:37:40 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/cts\/14-systolic_top.resized.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:37:40 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/resizer_routing_design.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/15-resizer_design.log"
+
+Sat Mar 14 09:37:51 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/15-systolic_top.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:37:51 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/16-rsz_design_sta.log"
+
+Sat Mar 14 09:37:59 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/resizer_routing_timing.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/17-resizer_timing.log"
+
+Sat Mar 14 09:38:04 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/17-systolic_top.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:38:05 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/18-rsz_timing_sta.log"
+
+Sat Mar 14 09:38:10 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/groute.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/19-global.log"
+
+Sat Mar 14 09:38:15 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/write_views.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/19-global_write_netlist.log"
+
+Sat Mar 14 09:38:16 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/routing\/global.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:38:16 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/21-grt_sta.log"
+
+Sat Mar 14 09:38:18 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/fill.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/22-fill.log"
+
+Sat Mar 14 09:38:19 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/routing\/22-fill.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:38:19 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/droute.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/23-detailed.log"
+
+Sat Mar 14 09:45:04 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/results\/routing\/systolic_top.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:45:04 UTC 2026 - Executing "python3 /openlane/scripts/drc_rosetta.py tr to_klayout -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/routing/drt.klayout.xml --design-name systolic_top /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/routing/drt.drc"
+
+Sat Mar 14 09:45:04 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/wire_lengths.py --report-out /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/routing/24-wire_lengths.csv --input-lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.nom.lef --output-def /dev/null --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/routing/systolic_top.odb /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/routing/systolic_top.odb |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/routing/24-wire_lengths.log"
+
+Sat Mar 14 09:45:06 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/rcx.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/25-parasitics_extraction.min.log"
+
+Sat Mar 14 09:45:09 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/26-rcx_mcsta.min.log"
+
+Sat Mar 14 09:45:41 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/rcx.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/27-parasitics_extraction.max.log"
+
+Sat Mar 14 09:45:44 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/28-rcx_mcsta.max.log"
+
+Sat Mar 14 09:46:19 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/rcx.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/29-parasitics_extraction.nom.log"
+
+Sat Mar 14 09:46:22 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/30-rcx_mcsta.nom.log"
+
+Sat Mar 14 09:46:56 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/31-rcx_sta.log"
+
+Sat Mar 14 09:47:05 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/irdrop.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/32-irdrop.log"
+
+Sat Mar 14 09:47:10 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/33-gdsii.log"
+
+Sat Mar 14 09:47:18 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/33-gds_ptrs.log"
+
+Sat Mar 14 09:47:24 UTC 2026 - Executing "sed -i.bak -n {/^<< properties >>/,/^<< end >>/p} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/gds_ptrs.mag"
+
+Sat Mar 14 09:47:24 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/33-lef.log"
+
+Sat Mar 14 09:47:43 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/33-maglef.log"
+
+Sat Mar 14 09:47:44 UTC 2026 - Executing "python3 /openlane/scripts/klayout/stream_out.py --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/signoff/systolic_top.klayout.gds --lyt /home/kushagra/.ciel/sky130A/libs.tech/klayout/tech/sky130A.lyt --lym /home/kushagra/.ciel/sky130A/libs.tech/klayout/tech/sky130A.map --lyp /home/kushagra/.ciel/sky130A/libs.tech/klayout/tech/sky130A.lyp --top systolic_top --with-gds-file /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds --input-lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.nom.lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/routing/systolic_top.def |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/34-gdsii-klayout.log"
+
+Sat Mar 14 09:47:46 UTC 2026 - Executing "klayout -b -r /openlane/scripts/klayout/xor.drc -rd a=/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/signoff/systolic_top.gds -rd b=/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/signoff/systolic_top.klayout.gds -rd jobs=1 -rd rdb_out=/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/35-xor.xml -rd ignore=81/14 -rd rpt_out=/openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/35-xor.rpt |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/35-xor.log"
+
+Sat Mar 14 09:48:18 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/36-spice.log"
+
+Sat Mar 14 09:48:49 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/power_utils.py write_powered_def --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/36-systolic_top.p.def --input-lef /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/merged.nom.lef --power-port VPWR --ground-port VGND --powered-netlist {} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/routing/systolic_top.def |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/37-write_powered_def.log"
+
+Sat Mar 14 09:48:50 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/write_views.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/37-write_powered_verilog.log"
+
+Sat Mar 14 09:48:52 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/openlane\/designs\/systolic_array\/runs\/RUN_2026.03.14_09.35.49\/tmp\/signoff\/36-systolic_top.nl.v/} /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/config.tcl"
+
+Sat Mar 14 09:48:53 UTC 2026 - Executing "netgen -batch source /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/39-setup_file.lef.lvs |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/39-lvs.lef.log"
+
+Sat Mar 14 09:48:59 UTC 2026 - Executing "magic -noconsole -dnull -rcfile /home/kushagra/.ciel/sky130A/libs.tech/magic/sky130A.magicrc < /openlane/scripts/magic/wrapper.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/40-drc.log"
+
+Sat Mar 14 09:49:05 UTC 2026 - Executing "python3 /openlane/scripts/drc_rosetta.py magic to_tcl -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.tcl /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.rpt"
+
+Sat Mar 14 09:49:05 UTC 2026 - Executing "python3 /openlane/scripts/drc_rosetta.py magic to_tr -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.tr /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.rpt"
+
+Sat Mar 14 09:49:05 UTC 2026 - Executing "python3 /openlane/scripts/drc_rosetta.py tr to_klayout -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.klayout.xml --design-name systolic_top /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.tr"
+
+Sat Mar 14 09:49:05 UTC 2026 - Executing "python3 /openlane/scripts/drc_rosetta.py magic to_rdb -o /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.rdb /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/drc.rpt"
+
+Sat Mar 14 09:49:05 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/antenna_check.tcl |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/41-arc.log"
+
+Sat Mar 14 09:49:07 UTC 2026 - Executing "python3 /openlane/scripts/extract_antenna_violators.py --output /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/41-antenna_violators.rpt --plain-out /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/reports/signoff/41-antenna_violators_pins.txt /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/41-arc.log"
+
+Sat Mar 14 09:49:08 UTC 2026 - Executing "awk -v vdd=VPWR -v gnd=VGND -f /home/kushagra/.ciel/sky130A/libs.tech/openlane/cvc/power.awk /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/36-systolic_top.nl.v > /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/systolic_top.power"
+
+Sat Mar 14 09:49:08 UTC 2026 - Executing "awk -f /home/kushagra/.ciel/sky130A/libs.tech/openlane/cvc/cdl.awk /home/kushagra/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/cdl/sky130_fd_sc_hd.cdl /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/results/signoff/systolic_top.lef.spice > /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/tmp/signoff/systolic_top.cdl"
+
+Sat Mar 14 09:49:08 UTC 2026 - Executing "cvc_rv /home/kushagra/.ciel/sky130A/libs.tech/openlane/cvc/cvcrc |& tee /dev/null /openlane/designs/systolic_array/runs/RUN_2026.03.14_09.35.49/logs/signoff/42-erc_screen.log"
+

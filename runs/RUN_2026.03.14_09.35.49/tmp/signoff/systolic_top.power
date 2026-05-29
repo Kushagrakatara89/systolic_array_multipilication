@@ -1,0 +1,8 @@
+VPWR power 1.8
+VGND power 0.0
+#define std_input min@VGND max@VPWR
+clk input std_input
+rst input std_input
+start input std_input
+matrix_a[127:0] input std_input
+matrix_b[127:0] input std_input

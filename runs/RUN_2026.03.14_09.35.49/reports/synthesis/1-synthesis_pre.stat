@@ -1,0 +1,26 @@
+
+49. Printing statistics.
+
+=== systolic_top ===
+
+   Number of wires:               8366
+   Number of wire bits:           9975
+   Number of public wires:          42
+   Number of public wire bits:     909
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9328
+     $_ANDNOT_                    2585
+     $_AND_                        830
+     $_MUX_                          1
+     $_NAND_                       407
+     $_NOR_                        745
+     $_NOT_                        274
+     $_ORNOT_                      425
+     $_OR_                        1056
+     $_SDFFE_PP0P_                 585
+     $_SDFF_PP0_                     1
+     $_XNOR_                       815
+     $_XOR_                       1604
+
